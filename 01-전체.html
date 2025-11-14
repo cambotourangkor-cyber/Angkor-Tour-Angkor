@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>캄보 투어 앙코르 | 캄보디아 여행 상품</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00aeef;
+            --secondary: #00aeef;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 8px;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Roboto', 'Noto Sans KR', sans-serif;
+            color: var(--dark);
+            background-color: #f5f7fa;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 8px;
+            color: var(--gray);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        .user-actions a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .user-actions a:hover {
+            color: var(--primary);
+        }
+
+        .header-nav {
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(#1ab5f280, rgba(207, 229, 239, 0.5)), url('#'); url('#') center/cover no-repeat;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: rgb(238, 241, 242);
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgb(5, 111, 174);
+        }
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        .breadcrumb li {
+            margin: 0 10px;
+            font-size: 12px;
+        }
+
+        .breadcrumb li a {
+            color: #3e3c3c;
+            text-decoration: none;
+        }
+
+        .breadcrumb li:not(:last-child)::after {
+            content: '>';
+            position: absolute;
+            margin-left: 10px;
+            color: #130000 ;
+        }
+        /* Search Form */
+        .search-container {
+            background-color: rgb(32, 31, 31);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-top: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 10px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 92, 141, 0.1);
+        }
+
+        .search-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 0 25px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background-color: #00aeef;
+        }
+
+        /* Categories */
+        .section {
+            padding: 60px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .category-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .category-content {
+            padding: 20px;
+        }
+
+        .category-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .category-count {
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* Featured Packages */
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        }
+
+        .package-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .package-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #fbfcfc;
+            color:  rgb(52, 52, 52);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .package-content {
+            padding: 20px;
+        }
+
+        .package-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .package-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .package-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .package-price span {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 400;
+            text-decoration: line-through;
+            margin-left: 5px;
+        }
+
+        .package-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .package-btn:hover {
+            background-color: #00aeef;
+        }
+
+        /* Special Offers */
+        .special-offers {
+            background-color: #eef5ff;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #00aeef;
+            color: white;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #f8fafd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2d3e57;
+            padding-top: 20px;
+            text-align: center;
+            color: #f8f9fa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .search-form {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .search-btn {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+            
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-btn {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <a href="#" class="logo">
+                캄보 투어 앙코르 
+            </a>
+     
+        </div>
+        <nav class="header-nav">
+            <div class="nav-links">
+                <a href="#" class="active">전체 메뉴</a>
+                <a href="02-시엠립 여행 상품.html">시엠립 여행</a>
+                <a href="03-프놈펜 여행.html">프놈펜 여행</a>
+                <a href="04-시하누크빌 여행.html">시하누크빌 여행</a>
+                 <a href="05-바탐방 여해.html">바탐방 여행</a>
+                <a href="06-골프 투어.html">골프 투어</a>
+                <a href="07-렌터카.html">렌터카</a>
+                <a href="08-액티비티.html">액티비티</a>
+                <a href="09-호텔.식당.html">호텔/식당</a>
+            </div>
+            <div class="nav-extra">
+                <a href="#"><i class></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>캄보디아 자유 여행</h1>
+            
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">시엠립 여행 상품</h2>                   
+        </div>
+        
+        <div class="categories">
+            <div class="category-card">
+                <div class="category-img" style="background-image: url('https://res.cloudinary.com/dvvipumvj/image/upload/v1763009692/1_tnryaj.png')"></div>
+                <div class="category-content">
+                    <h3 class="category-title">캄보디아/시엠립 하루 앙코르 핵심 투어</h3>
+                    <div class="category-count">앙코르와트 + 바이욘 사원 + 따프롬 사원</div>
+                    <div class="package-price">$Xxx <span>$xxx</span></div>
+                    <a href="2-1-1-하루 앙코르 핵심 투어.html" class="package-btn">더 보기</a>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-img" style="background-image: url('https://res.cloudinary.com/dvvipumvj/image/upload/v1762683933/2-1-2-빅투어_외곽지역_-1_ehd8kw.jpg')"></div>
+                <div class="category-content">
+                    <h3 class="category-title">빅투어 (외곽지역)</h3>
+                    <div class="category-count">쁘리아칸 사원 + 니악뽀안 사원 + 쁘레롭 사원 + ...</div>
+                    <div class="package-price">$Xxx <span>$xxx</span></div>
+                    <a href="2-1-2-빅투어 (외곽지역).html" class="package-btn">더 보기</a>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-img" style="background-image: url('https://res.cloudinary.com/dvvipumvj/image/upload/v1762686010/2-1-3-톤레삽_호수_투어_쪽배_일몰_상품_qxibe4.jpg')"></div>
+                <div class="category-content">
+                    <h3 class="category-title">톤레삽 호수 일몰 투어</h3>
+                    <div class="category-count">톤레삽 호수에서 수상 마을 구경 + 악어 농장 + 쪽배 체험 + 일몰 감상</div>
+                    <div class="package-price">$Xxx <span>$xxx</span></div>
+                    <a href="2-1-3-톤레삽 호수 투어 (쪽배 + 일몰) 상품.html" class="package-btn">더보기</a>
+                </div>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-img" style="background-image: url('https://res.cloudinary.com/dvvipumvj/image/upload/v1763009241/29_zdpo3n.png')"></div>
+                <div class="category-content">
+                    <h3 class="category-title">캄보디아/시엠립 3박4일 투어</h3>
+                    <div class="category-count">공항 픽업 + 앙코르와트 + 톤레삽 + 프놈꼴렌 + 마사지</div>
+                    <div class="package-price">$Xxx <span>$xxx</span></div>
+                    <a href="2-1-12-시엠립 3일 투어.html" class="package-btn">더 보기</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Packages -->
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">프놈펜 여행 상품</h2>
+            <p class="section-subtitle">캄보디아 수도</p>
+        </div>
+        
+        <div class="packages">
+            <div class="package-card">
+                <div class="package-img" style="background-image: url('https://res.cloudinary.com/dvvipumvj/image/upload/v1763009241/34_yk2jhp.png')">
+                    <div class="package-tag">최고 상품</div>
+                </div>
+                <div class="package-content">
+                    <h3 class="package-title">프놈펜 하루 투어</h3>
+                    <div class="package-details">
+                        <div><i class="far fa-clock"></i> 하루</div>
+                        <div><i class="fas fa-map-marker-alt"></i> 프놈펜</div>
+                    </div>
+                    <div class="package-price">$Xxx <span>$xxx</span></div>
+                    <a href="2-1-1-하루 앙코르 핵심 투어.html" class="package-btn">더보기</a>
+                </div>
+            </div>
+            
+            <div class="package-card">
+                <div class="package-img" style="background-image: url('https://res.cloudinary.com/dvvipumvj/image/upload/v1763009244/28_nxipt4.png')">
+                    <div class="package-tag">프놈펜/시엠립 3박4일 투어</div>
+                </div>
+                <div class="package-content">
+                    <h3 class="package-title">프놈펜/시엠립 3박 4일 투어</h3>
+                    <div class="package-details">
+                        <div><i class="far fa-clock"></i> 4일 투어</div>
+                        <div><i class="fas fa-map-marker-alt"></i> 프놈펜 및 시엠립</div>
+                    </div>
+                    <div class="package-price">$Xxx <span>$xxx</span></div>
+                    <a href="3-1-4-프놈펜~시엠립 3박4일 여행.html" class="package-btn">더보기</a>
+                </div>
+            </div>
+            
+            <div class="package-card">
+                <div class="package-img" style="background-image: url('https://res.cloudinary.com/dvvipumvj/image/upload/v1763009248/35_aajmzw.png')">
+                    <div class="package-tag">프놈펜 4박 5일 투어</div>
+                </div>
+                <div class="package-content">
+                    <h3 class="package-title">프놈펜/시엠립 4박 5일 투어</h3>
+                    <div class="package-details">
+                        <div><i class="far fa-clock"></i> 5일</div>
+                        <div><i class="fas fa-map-marker-alt"></i> 프놈펜 및 시엠립</div>
+                    </div>
+                    <div class="package-price">$Xxx <span>$Xxx</span></div>
+                    <a href="3-1-5-프놈펜~시엠립 4박5일 여행.html" class="package-btn">더보기</a>
+                </div>
+            </div>
+            <div class="package-card">
+                <div class="package-img" style="background-image: url('#')">
+                    <div class="package-tag">프놈펜/시엠립/시하누크빌 투어</div>
+                </div>
+                <div class="package-content">
+                    <h3 class="package-title">프놈펜/시엠립 5박6일 투어</h3>
+                    <div class="package-details">
+                        <div><i class="far fa-clock"></i> 5박6일</div>
+                        <div><i class="fas fa-map-marker-alt"></i> 프놈펜 및 시엠립</div>
+                    </div>
+                    <div class="package-price">$Xxx <span>$Xxx</span></div>
+                    <a href="3-1-6-프놈펜~시엠립 5박6일 여행.html" class="package-btn">더보기</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="section special-offers">
+        <div class="section-header">
+            <h2 class="section-title">골프 여행 상품</h2>
+            <p class="section-subtitle">캄보디아 골프 상품</p>
+        </div>
+        
+        <div class="packages">
+            <div class="package-card">
+                <div class="package-img" style="background-image: url('#')">
+                    <div class="package-tag">시엠립 골프 투어</div>
+                </div>
+                <div class="package-content">
+                    <h3 class="package-title">시엠립 3박 4일 골프 투어</h3>
+                    <div class="package-details">
+                        <div><i class="far fa-clock"></i> 3박4일</div>
+                        <div><i class="fas fa-map-marker-alt"></i> 시엠립</div>
+                    </div>
+                    <div class="package-price">$Xxx <span>$Xxx</span></div>
+                    <a href="6-2-3-시엠립 3박4일 골프 투어.html" class="package-btn">더보기</a>
+                </div>
+            </div>
+            
+            <div class="package-card">
+                <div class="package-img" style="background-image: url('#')">
+                    <div class="package-tag">시엠립 골프 투어</div>
+                </div>
+                <div class="package-content">
+                    <h3 class="package-title">시엠립 4박5일 골프 투어</h3>
+                    <div class="package-details">
+                        <div><i class="far fa-clock"></i> 석식</div>
+                        <div><i class="fas fa-map-marker-alt"></i> 시엠립</div>
+                    </div>
+                    <div class="package-price">$Xxx <span>$Xxx</span></div>
+                    <a href="6-2-4-시엠립 4박5일 골프 + 앙코르와트 투어.html" class="package-btn">더보기</a>
+                </div>
+            </div>
+            
+            <div class="package-card">
+                <div class="package-img" style="background-image: url('#')">
+                    <div class="package-tag">프놈펜 골프 투어</div>
+                </div>
+                <div class="package-content">
+                    <h3 class="package-title">프놈펜 3박 4일 골프 투어</h3>
+                    <div class="package-details">
+                        <div><i class="far fa-clock"></i> 3박4일</div>
+                        <div><i class="fas fa-map-marker-alt"></i> 프놈펜</div>
+                    </div>
+                    <div class="package-price">$Xxx <span>$Xxx</span></div>
+                    <a href="6-1-3-프놈펜 3박4일 골프 투어.html" class="package-btn">더보기</a>
+                </div>
+            </div>
+            <div class="package-card">
+                <div class="package-img" style="background-image: url('#')">
+                    <div class="package-tag">프놈펜 골프 투어</div>
+                </div>
+                <div class="package-content">
+                    <h3 class="package-title">프놈펜 4박5일 골프 투어</h3>
+                    <div class="package-details">
+                        <div><i class="far fa-clock"></i> 4박5일</div>
+                        <div><i class="fas fa-map-marker-alt"></i> 프놈펜</div>
+                    </div>
+                    <div class="package-price">$Xxx <span>$Xxx</span></div>
+                    <a href="6-1-4-프놈펜 4박5일 골프 투어.html" class="package-btn">더보기</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>캄보 투어 앙코르</h3>
+                <p>캄보 투어 앙코르는 고객 만족을 최우선으로 하는 여행사입니다. 합리적인 가격과 프리미엄 서비스로 고객님께 잊지 못할 여행 경험을 선사합니다.</p>
+                <div class="social-icons" style="margin-top: 20px;">
+                    <a href="https://www.facebook.com/share/1bCMFFu6Hb/" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/chanbonat" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                    <a href=" https://x.com/Chanbonat" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                    <a href="https://youtube.com/@chanbonat" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-youtube"></i></a>
+                    <a href="https://m.blog.naver.com/cambotour" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-blog"></i></a>
+                    <a href="https://www.google.com/maps/d/edit?mid=1U5UzEtq4xXNLIHNWG19voLYoBXR6OXg&usp=sharing" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-map-marker-alt"></i></a>
+                </div>
+            </div>
+                        
+            <div class="footer-column">
+                <h3>여행 상품</h3>
+                <ul class="footer-links">
+                    <li><a href="02-시엠립 여행 상품.html">시엠립 여행</a></li>
+                    <li><a href="03-프놈펜 여행.html">프놈펜 여행</a></li>
+                    <li><a href="04-시하누크빌 여행.html">시하누크빌 여행</a></li>
+                    <li><a href="05-바탐방 여해.html">바탐방 여행</a></li>
+                    <li><a href="06-골프 투어.html">골프 투어</a></li>
+                    <li><a href="07-렌터카.html">렌터카</a></li>
+                    <li><a href="08-액티비티.html">액티비티</a></li>
+                    <li><a href="09-호텔.식당.html">호텔/식당</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>문의</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone-alt"></i>  휴대폰 : (+855)17-755-366</li>
+                    <li><i class="fas fa-envelope"></i>  카톡 ID : Visitcambo</li>
+                    <li><i class="fas fa-envelope"></i>  텔레그람 : @cambotourangkor</li>
+                    <li><i class="fas fa-envelope"></i>  이메일 : cambotourangkor@gmail.com</li>
+                    <li><i class="fas fa-clock"></i>  영업시간 : 월~금: 09:00AM - 20:00PM</li>
+                    <li><i class="fas fa-map-marker-alt"></i>  주소 : #B43, Borey SR Residence, Kokranh Village, Siem Reap, Camnbodia </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 캄보 투어 앙코르. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effect to category cards
+            const cards = document.querySelectorAll('.category-card, .package-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = "10";
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = "1";
+                });
+            });
+            
+            // Form submission
+            const searchForm = document.querySelector('.search-form');
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Search functionality would be implemented in a real application. This is a demo.');
+            });
+        });
+    </script>
+</body>
+</html>

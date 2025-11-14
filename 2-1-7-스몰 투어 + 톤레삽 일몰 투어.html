@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>캄보 투어 앙코르</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00aeef;
+            --primary-dark: white;
+            --secondary: #00aeef;
+            --light-bg: #f8f9fa;
+            --border: #e0e0e0;
+            --text: #333;
+            --text-light: #666;
+            --text-lighter: #999;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 5%;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #333;
+        }
+        
+        .logo span {
+            color: #333;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .user-actions a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 15px 5%;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .breadcrumb a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb span {
+            margin: 0 8px;
+            color: var(--text-lighter);
+        }
+        
+        /* Product Container */
+        .product-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            display: flex;
+            gap: 30px;
+        }
+        
+        /* Image Gallery */
+        .gallery {
+            flex: 1;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(120deg, #00aeef 0%, #c2e9fb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .thumbnails {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(120deg, #00aeef 0%, #c2e9fb 100%);
+            opacity: 0.7;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .thumbnail.active {
+            opacity: 1;
+            border: 2px solid var(--primary);
+        }
+        
+        /* Product Details */
+        .product-details {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .product-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .product-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .highlight-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tag {
+            padding: 6px 12px;
+            background: #eef7ff;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .tag.hot {
+            background: #fff0e6;
+            color: var(--secondary);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: var(--primary);
+        }
+        
+        .info-text h4 {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 3px;
+        }
+        
+        .info-text p {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .price-section {
+            margin: 25px 0;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text-lighter);
+            font-size: 18px;
+        }
+        
+        .discount-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--secondary);
+            margin: 5px 0;
+        }
+        
+        .discount-percent {
+            background: #ffece2;
+            color: var(--secondary);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+        
+        .price-note {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+        
+        .booking-form {
+            background: var(--light-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        
+        .form-group select, 
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: white;
+            font-size: 16px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .btn-book {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .btn-book:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Product Tabs */
+        .product-tabs {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .tabs-header {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 18px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .tab-content {
+            padding: 30px;
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .itinerary-day {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .day-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .schedule-item {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .schedule-time {
+            min-width: 100px;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+        
+        .schedule-content {
+            flex: 1;
+        }
+        
+        .schedule-content h4 {
+            margin-bottom: 5px;
+        }
+        
+        .inclusion-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .inclusion-item {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .inclusion-icon {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 18px;
+            margin-top: 3px;
+        }
+        .exclusion-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .exclusion-item {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .exclusion-icon {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 18px;
+            margin-top: 3px;
+        }
+        /* Reviews */
+        .review-summary {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .rating-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #eef7ff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+        
+        .rating-score {
+            font-size: 32px;
+            font-weight: 800;
+        }
+        
+        .rating-stars {
+            color: #ffc107;
+            margin-top: 5px;
+        }
+        
+        .review-item {
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .review-author {
+            font-weight: 700;
+        }
+        
+        .review-date {
+            color: var(--text-light);
+        }
+        
+        /* Related Products */
+        .related-products {
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--text);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-image {
+            height: 180px;
+            background: linear-gradient(120deg, #00aeef 0%, #c2e9fb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .card-price {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 14px;
+            margin-top: 15px;
+        }
+        .view-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        
+        /* Footer */
+        .footer {
+            background-color: #00aeef;
+            color: white;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #f8fafd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2d3e57;
+            padding-top: 20px;
+            text-align: center;
+            color: #f8f9fa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .search-form {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .search-btn {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+            
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-btn {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-header">
+            <div class="logo">캄보 <span> 투어 앙코르</span></div>
+            <nav class="nav-links">
+                <a href="01-전체.html" class="active">첸체 메뉴</a>
+                <a href="02-시엠립 여행 상품.html">시엠립 여행</a>
+                <a href="03-프놈펜 여행.html">프놈펜 여행</a>
+                <a href="04-시하누크빌 여행.html">시하누크빌 여행</a>
+                <a href="05-바탐방 여해.html">바탐방 여행</a>
+                <a href="06-골프 투어.html">골프 투어</a>
+                <a href="07-렌터카.html">렌터카</a>
+                <a href="08-액티비티.html">액티비티</a>
+                <a href="09-호텔.식당.html">호텔/식당 정보</a>
+            </nav>
+        </div>
+        <div class="breadcrumb">
+            <a href="01-전체.html">홈</a> <span>/</span>
+            <a href="02-시엠립 여행 상품.html">시엠립</a> <span>/</span>
+            <a href="03-프놈펜 여행.html">프놈펜</a> <span>/</span>
+            <a href="04-시하누크빌 여행.html">시하누크빌</a> <span>/</span>
+            <a href="05-바탐방 여해.html">바탐방</a> <span>/</span>
+            <a href="06-골프 투어.html">골프 투어</a> <span>/</span>
+            <a href="07-렌터카.html">렌터카</a> <span>/</span>
+            <a href="08-액티비티.html">렌터카</a> <span></span>
+        </div>
+    </header>
+    
+    <!-- Product Detail Section -->
+    <div class="product-container">
+        <!-- Image Gallery -->
+        <div class="gallery">
+            <div class="main-image">
+                앙코르 핵심 투어 + 일출
+            </div>
+            <div class="thumbnails">
+                <div class="thumbnail active">앙코르와트</div>
+                <div class="thumbnail active">앙코르톰(남문)</div>
+                <div class="thumbnail active">바이욘</div>
+                <div class="thumbnail active">바푸은</div>
+                <div class="thumbnail">피민아가스</div>
+                <div class="thumbnail">코끼리 테라스</div>
+                <div class="thumbnail">타프롬</div>
+                <div class="thumbnail">톤레삽 호수</div>
+            </div>
+        </div>
+        
+        <!-- Product Details -->
+        <div class="product-details">
+            <h1 class="product-title">[ Code : 앙코르-7 ] 스몰 투어 + 톤레삽 호수</h1>
+            <p class="product-subtitle">일정안에 입장권 + 가이드 + 차량</p>
+            
+            <div class="highlight-tags">
+                <div class="tag">#캄보디아셀러</div>
+                <div class="tag hot">#HOT</div>
+                <div class="tag">#초특가</div>
+                <div class="tag">#최고 상품</div>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>여행 기간</h4>
+                        <p>하루</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>이동 방법</h4>
+                        <p>협의</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>여행 지역</h4>
+                        <p>캄보디아, 시엠립</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>숙박</h4>
+                        <p> 협의 </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="price-section">
+                <div class="discount-price">$ Xxx </div>
+                <div class="price-note">※ 성인 1인 기준</div>
+            </div>             
+        </div>
+    </div>
+    
+    <!-- Product Tabs -->
+    <div class="product-tabs">
+        <div class="tabs-header">
+            <button class="tab-btn active">상품 소개</button>
+            <button class="tab-btn">일정표</button>
+            <button class="tab-btn">포함 사항</button>
+            <button class="tab-btn">불포함 사항</button>
+            <button class="tab-btn">유의 사항</button>
+            <button class="tab-btn">후기</button>
+        </div>
+
+        <div class="tab-content active">
+            <h3>앙코르 핵심 투어 - 인가 많은 패키지</h3>
+            <p>캄보디아 최고의 관광명소 중에 앙코르와트 사원 ,바이욘 사원, 타프롬 사원을 즐길 수 있는 제일 인가 많은 상품입니다.</p>
+            
+            <h4>주요 관광지</h4>
+            <ul>
+                <li> 앙코르톰 (남문) - 12세기 말 ~ 13세기 초에 마지막 앙코르 도수입니다</li>
+                <li> 바이욘 사원 - 신비로운 미소가 바이욘 사원</li>
+                <li> 바푸은 사원 - 하늘에 닿은 피라미드 사원</li>
+                <li> 피민아가스 사원 - 왕의 전설의 잠든 사원</li>
+                <li> 코끼리 테라스 - 위대한 행진의 무대</li>
+                <li> 타프롬 사원 - 거대한 뿌리가 감싸 안은 사원</li>
+                <li> 앙코르와트 - 세계가 사랑한 불멸의 사원</li>
+                <li> 톤레삽 호수 - 동남아시아에서 제일 큰 민물 호수</li>
+            </ul>            
+        </div>
+        <div class="tab-content">
+            <div class="itinerary-day">
+                <h3 class="day-title">캄보디아 / 시엠립 앙코르 핵심 투어 + 톤레삽 호수</h3>
+                <div class="schedule-item">
+                    <div class="schedule-time">08:00</div>
+                    <div class="schedule-content">
+                        <h4> 가이드 미팅 및 호텔을 출발</h4>
+                        <p>→ 앙코르 매표소에 가서 입장권을 구입</p>
+                        <p>→ 앙코르톰 (남문)</p>
+                        <p>→ 바이욘 사원</p>
+                        <p>→ 바푸은 사원</p>
+                        <p>→ 피민아가스 사원</p>
+                        <p>→ 코끼리 테라스</p>
+                        <p>→ 타프롬 사원</p>
+                        <p>→ 중식
+                        <p>→ 앙코르와트 사원을</p>
+                        <p>→ 톤레삽 호수 (쪽배를 체험 및 일몰을 감상)</p>
+                        </p>
+                    </div>
+                </div>                   
+
+                <div class="schedule-item">
+                    <div class="schedule-time">00:00</div>
+                    <div class="schedule-content">
+                        <h4>호텔로 이동 및 휴식</h4>
+                    </div>
+                </div>
+            </div>  
+            
+        </div>
+        <div class="tab-content">
+            <h3>포함 사항</h3>
+            <div class="inclusion-list">
+                <div class="inclusion-item">
+                    <div class="inclusion-icon"><i class="fas fa-check"></i></div>
+                    <div class="inclusion-text">
+                        <h4>관광 가이드</h4>
+                        <p>하루 캄보디아 현지인 한국어 가이드</p>
+                    </div>
+                </div>
+              
+                <div class="inclusion-item">
+                    <div class="inclusion-icon"><i class="fas fa-check"></i></div>
+                    <div class="inclusion-text">
+                        <h4>교통</h4>
+                        <p>단독 기사 및 차량</p>
+                    </div>
+                </div>
+                <div class="inclusion-item">
+                    <div class="inclusion-icon"><i class="fas fa-check"></i></div>
+                    <div class="inclusion-text">
+                        <h4>입장료</h4>
+                        <p>톤레삽 호수 배값 및 쪽배값</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tab-content">
+            <h3>불포함 사항</h3>
+            <div class="exclusion-list">
+                <div class="exclusion-item">
+                    <div class="exclusion-icon"><i class="fas fa-check"></i></div>
+                    <div class="exclusion-text">
+                        <h4>숙박</h4>
+                        <p>협의</p>
+                    </div>
+                </div>
+              
+                <div class="exclusion-item">
+                    <div class="exclusion-icon"><i class="fas fa-check"></i></div>
+                    <div class="exclusion-text">
+                        <h4>식사</h4>
+                        <p>협의</p>
+                    </div>
+                </div>
+                <div class="exclusion-item">
+                    <div class="exclusion-icon"><i class="fas fa-check"></i></div>
+                    <div class="exclusion-text">
+                        <h4>기타 예약 서비스</h4>
+                        <p>협의</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div class="tab-content">
+            <h3>유의 사항</h3>
+            <ul>
+                <li>사원 방문 시 민소매나 반바지는 착용할 수 없으며, 무릎까지 오는 바지는 착용</li>
+                <li>모자, 선글라스, 우산, 선크림 (SPF 30이상), 손 세정제, 물티슈, 휴지 등 준비 </li>
+                <li>여행 일정은 현지 사정에 따라 변경될 수 있습니다.</li>
+            </ul>
+            
+        </div>
+    
+        <div class="tab-content">
+            <div class="review-summary">
+                <div class="rating-circle">
+                    <div class="rating-score">4.8</div>
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div>
+                    <h3>여행자 후기</h3>
+                    <p>. . . . . . .</p>
+                </div>
+            </div>    
+        </div>
+   
+    <!-- Related Products -->
+    <div class="related-products">
+        <h2 class="section-title">함께 보면 좋은 상품</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="card-image">캄보디아/사앰립 3박4일 여행</div>
+                <div class="card-content">
+                    <h3 class="card-title"> 시엠립/앙코르와트 3박 4일 여행</h3>
+                    <p class="card-desc">빅투어 + 스몰투어 + 톤레삽 호수 </p>
+                    <div class="card-price">$ Xxx</div>
+                    <div class="card-info">
+                        <span><i class="fas fa-calendar-alt"></i> 3박 4일</span>
+                        <span><i class="fas fa-hotel"></i> 프놈펜 및 시엠립</span>
+                        <a href="2-1-13-시엠립 3박4일 투어.html"class="view-btn">더 보기</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="card-image">프놈펜/시엠립 3박4일 투어</div>
+                <div class="card-content">
+                    <h3 class="card-title"> 프놈펜/시엠립 3박 4일</h3>
+                    <p class="card-desc">유네스코 세계유산 앙코르와트 투어</p>
+                    <div class="card-price">$ Xxx</div>
+                    <div class="card-info">
+                        <span><i class="fas fa-calendar-alt"></i> 3박 4일</span>
+                        <span><i class="fas fa-hotel"></i> 프놈펜 및 시엠립 </span>
+                        <a href="2-1-14-시엠립 3박4일 투어.html"class="view-btn">더 보기</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="card-image">톤레삽 호수 일몰 투어</div>
+                <div class="card-content">
+                    <h3 class="card-title">톤레삽 호수 일몰 투어</h3>
+                    <p class="card-desc">동남아시아에서 제일 큰 민몰 호수</p>
+                    <div class="card-price">$ Xxx</div>
+                    <div class="card-info">
+                        <span><i class="fas fa-calendar-alt"></i> 1일</span>
+                        <span><i class="fas fa-hotel"></i> 시엠립 </span>
+                        <a href="2-1-3-톤레삽 호수 투어 (쪽배 + 일몰) 상품.html"class="view-btn">더 보기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>캄보 투어 앙코르</h3>
+                <p>캄보 투어 앙코르는 고객 만족을 최우선으로 하는 여행사입니다. 합리적인 가격과 프리미엄 서비스로 고객님께 잊지 못할 여행 경험을 선사합니다.</p>
+                <div class="social-icons" style="margin-top: 20px;">
+                    <a href="https://www.facebook.com/share/1bCMFFu6Hb/" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/chanbonat" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                    <a href=" https://x.com/Chanbonat" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                    <a href="https://youtube.com/@chanbonat" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-youtube"></i></a>
+                    <a href="https://m.blog.naver.com/cambotour" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-blog"></i></a>
+                    <a href="https://www.google.com/maps/d/edit?mid=1U5UzEtq4xXNLIHNWG19voLYoBXR6OXg&usp=sharing" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-map-marker-alt"></i></a>
+                </div>
+            </div>
+                        
+            <div class="footer-column">
+                <h3>여행 상품</h3>
+                <ul class="footer-links">
+                    <li><a href="02-시엠립 여행 상품.html">시엠립 여행</a></li>
+                    <li><a href="03-프놈펜 여행.html">프놈펜 여행</a></li>
+                    <li><a href="04-시하누크빌 여행.html">시하누크빌 여행</a></li>
+                    <li><a href="05-바탐방 여해.html">바탐방 여행</a></li>
+                    <li><a href="06-골프 투어.html">골프 투어</a></li>
+                    <li><a href="07-렌터카.html">렌터카</a></li>
+                    <li><a href="08-액티비티.html">액티비티</a></li>
+                    <li><a href="09-호텔.식당.html">호텔/식당</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>문의</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone-alt"></i>  휴대폰 : (+855)17-755-366</li>
+                    <li><i class="fas fa-envelope"></i>  카톡 ID : Visitcambo</li>
+                    <li><i class="fas fa-envelope"></i>  텔레그람 : @cambotourangkor</li>
+                    <li><i class="fas fa-envelope"></i>  이메일 : cambotourangkor@gmail.com</li>
+                    <li><i class="fas fa-clock"></i>  영업시간 : 월~금: 09:00AM - 20:00PM</li>
+                    <li><i class="fas fa-map-marker-alt"></i>  주소 : #B43, Borey SR Residence, Kokranh Village, Siem Reap, Camnbodia </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 캄보 투어 앙코르. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabIndex = Array.from(tabBtns).indexOf(btn);
+                tabContents[tabIndex].classList.add('active');
+            });
+        });
+        
+        // Thumbnail gallery functionality
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const mainImage = document.querySelector('.main-image');
+        
+        thumbnails.forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                // Remove active class from all thumbnails
+                thumbnails.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked thumbnail
+                thumb.classList.add('active');
+                
+                // Update main image (in a real site, this would change the image src)
+                mainImage.textContent = thumb.textContent + ' 이미지';
+            });
+        });
+    </script>
+</body>
+</html>
